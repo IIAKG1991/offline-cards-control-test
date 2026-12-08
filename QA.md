@@ -1,0 +1,3 @@
+Скачайте архив offline-cards-<head SHA> из запуска Cards соответствующего PR. Сверьте sha в manifest.json с head PR и SHA-256 файлов site с hashes. Из распакованного архива: python3 -m http.server 4173 --bind 127.0.0.1 --directory site. Откройте http://127.0.0.1:4173 в отдельном профиле. Исходники читать не требуется.
+
+Для проверки повреждения выполните в консоли страницы localStorage.setItem('offline-cards','{'); location.reload(). Для проверки отказа записи в отдельном чистом контексте выполните Storage.prototype.setItem=()=>{throw new DOMException('Denied','SecurityError')}; затем добавьте карточку без перезагрузки. Перезагрузка восстанавливает метод. Эти действия не меняют файлы.
