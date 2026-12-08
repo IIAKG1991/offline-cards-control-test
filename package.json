@@ -1,0 +1,11 @@
+{
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  },
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/model.test.mjs",
+    "build": "node scripts/build.mjs",
+    "e2e": "playwright test"
+  }
+}
